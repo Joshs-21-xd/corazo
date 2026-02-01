@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corazones de Amor</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cursor solo en PC */
+@media (hover: hover) {
+    body {
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff0000" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+    }
+}
+
+.title {
+    position: fixed;
+    top: 15px;
+    text-align: center;
+    width: 100%;
+    color: #ff4081;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    text-shadow: 0 0 15px rgba(255,64,129,.8);
+    animation: pulse 2s infinite;
+    z-index: 100;
+}
+
+.footer {
+    position: fixed;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    color: #ff4081;
+    font-size: 0.9rem;
+    text-shadow: 0 0 10px rgba(255,64,129,.7);
+    z-index: 100;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.heart {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    background: #ff4081;
+    transform: rotate(45deg);
+    animation: float 6s ease-in-out infinite;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before { top: -21px; left: 0; }
+.heart::after  { left: -21px; top: 0; }
+
+@keyframes float {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(-15px); }
+}
+
+.message {
+    position: fixed;
+    max-width: 85vw;
+    padding: 15px;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    background: rgba(0,0,0,.8);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,64,129,.8);
+    opacity: 0;
+    transform: scale(.8);
+    transition: .4s;
+    z-index: 200;
+}
+
+.message.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<h1 class="title">Toca los corazones ❤️</h1>
+<div class="footer">Hecho con amor para ti 💖</div>
+
+<script>
+const romanticMessages = [
+ "Eres mi lugar seguro 💖",
+ "Mi corazón siempre te elige 💘",
+ "Contigo todo tiene sentido ✨",
+ "Eres mi mejor coincidencia 🌹",
+ "Te amo más de lo que imaginas 💞"
+];
+
+function createStars(){
+    const c = document.getElementById('stars');
+    for(let i=0;i<80;i++){
+        const s=document.createElement('div');
+        s.className='star';
+        const size=Math.random()*2+1;
+        s.style.width=s.style.height=size+'px';
+        s.style.left=Math.random()*100+'%';
+        s.style.top=Math.random()*100+'%';
+        c.appendChild(s);
+    }
+}
+
+function createHeart(){
+    const h=document.createElement('div');
+    h.className='heart';
+
+    h.style.left=Math.random()*(innerWidth-60)+'px';
+    h.style.top=Math.random()*(innerHeight-120)+80+'px';
+
+    document.body.appendChild(h);
+
+    h.addEventListener('click',()=>{
+        const m=document.createElement('div');
+        m.className='message';
+        m.textContent=romanticMessages[Math.floor(Math.random()*romanticMessages.length)];
+        document.body.appendChild(m);
+
+        m.style.left='50%';
+        m.style.top='50%';
+        m.style.transform='translate(-50%,-50%) scale(.8)';
+
+        setTimeout(()=>m.classList.add('show'),10);
+        setTimeout(()=>m.remove(),3000);
+
+        h.remove();
+    });
+}
+
+createStars();
+for(let i=0;i<10;i++) setTimeout(createHeart,i*400);
+setInterval(createHeart,2200);
+</script>
+
+</body>
+</html>
